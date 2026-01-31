@@ -1,0 +1,24 @@
+/**
+ * CUBE CSS — Sidebar Composition
+ * Sidebar + main content layout
+ *
+ * Usage: <div class="sidebar"><aside>...</aside><main>...</main></div>
+ * Customize: style="--sidebar-width: 20rem; --gap: var(--space-lg)"
+ */
+
+.sidebar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--gap, var(--space-md));
+}
+
+.sidebar > :first-child {
+  flex-basis: var(--sidebar-width, 15rem);
+  flex-grow: 1;
+}
+
+.sidebar > :last-child {
+  flex-basis: 0;
+  flex-grow: 999;
+  min-inline-size: 50%;
+}

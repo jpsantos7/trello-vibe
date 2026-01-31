@@ -1,0 +1,15 @@
+/**
+ * CUBE CSS — Cluster Composition
+ * Horizontal grouping with wrapping
+ *
+ * Usage: <div class="cluster">
+ * Customize: style="--gap: var(--space-lg)"
+ */
+
+.cluster {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--gap, var(--space-md));
+  justify-content: flex-start;
+  align-items: center;
+}

@@ -1,0 +1,306 @@
+/**
+ * CUBE CSS — Global styles
+ * Reset, CSS variables (design tokens), base styles
+ */
+
+/* ==================== Modern CSS Reset ==================== */
+/* Based on https://piccalil.li/blog/a-more-modern-css-reset/ */
+
+/* Box sizing rules */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+/* Prevent font size inflation */
+html {
+  -moz-text-size-adjust: none;
+  -webkit-text-size-adjust: none;
+  text-size-adjust: none;
+}
+
+/* Remove default margin in favour of better control in authored CSS */
+body, h1, h2, h3, h4, p,
+figure, blockquote, dl, dd {
+  margin-block-end: 0;
+}
+
+/* Remove list styles on ul, ol elements with a list role */
+ul[role='list'],
+ol[role='list'] {
+  list-style: none;
+}
+
+/* Set core body defaults */
+body {
+  min-height: 100vh;
+  line-height: 1.5;
+  margin: 0;
+}
+
+/* Set shorter line heights on headings and interactive elements */
+h1, h2, h3, h4,
+button, input, label {
+  line-height: 1.1;
+}
+
+/* Balance text wrapping on headings */
+h1, h2,
+h3, h4 {
+  text-wrap: balance;
+}
+
+/* A elements that don't have a class get default styles */
+a:not([class]) {
+  text-decoration-skip-ink: auto;
+  color: currentColor;
+}
+
+/* Make images easier to work with */
+img,
+picture {
+  max-width: 100%;
+  display: block;
+}
+
+/* Inherit fonts for inputs and buttons */
+input, button,
+textarea, select {
+  font-family: inherit;
+  font-size: inherit;
+}
+
+/* Make sure textareas without a rows attribute are not tiny */
+textarea:not([rows]) {
+  min-height: 10em;
+}
+
+/* Anything that has been anchored to should have extra scroll margin */
+:target {
+  scroll-margin-block: 5ex;
+}
+
+/* ==================== CSS Variables (Design Tokens) ==================== */
+:root {
+  /* ---- Fluid Typography (Utopia-style) ----
+   * Generated for: 320px min viewport, 1240px max viewport
+   * Base size: 16px (1rem), Scale ratio: 1.2 (minor third)
+   * https://utopia.fyi/type/calculator
+   */
+  --step--2: clamp(0.69rem, 0.66rem + 0.18vw, 0.83rem);
+  --step--1: clamp(0.83rem, 0.78rem + 0.25vw, 1rem);
+  --step-0: clamp(1rem, 0.91rem + 0.43vw, 1.25rem);
+  --step-1: clamp(1.2rem, 1.07rem + 0.63vw, 1.56rem);
+  --step-2: clamp(1.44rem, 1.26rem + 0.89vw, 1.95rem);
+  --step-3: clamp(1.73rem, 1.48rem + 1.24vw, 2.44rem);
+  --step-4: clamp(2.07rem, 1.73rem + 1.7vw, 3.05rem);
+
+  /* ---- Fluid Spacing (Utopia-style) ----
+   * Generated for: 320px min viewport, 1240px max viewport
+   * Uses ORIGINAL naming convention for backward compatibility
+   * https://utopia.fyi/space/calculator
+   */
+  --space-xs: clamp(0.25rem, 0.23rem + 0.11vw, 0.31rem);
+  --space-sm: clamp(0.5rem, 0.46rem + 0.22vw, 0.63rem);
+  --space-md: clamp(1rem, 0.91rem + 0.43vw, 1.25rem);
+  --space-lg: clamp(1.5rem, 1.37rem + 0.65vw, 1.88rem);
+  --space-xl: clamp(2rem, 1.83rem + 0.87vw, 2.5rem);
+  --space-2xl: clamp(3rem, 2.74rem + 1.3vw, 3.75rem);
+  --space-3xl: clamp(4rem, 3.65rem + 1.74vw, 5rem);
+
+  /* Numbered aliases for convenience */
+  --space-1: var(--space-xs);
+  --space-2: var(--space-sm);
+  --space-3: 0.75rem;
+  --space-4: var(--space-md);
+  --space-6: var(--space-lg);
+  --space-8: var(--space-xl);
+
+  /* Legacy text size aliases */
+  --text-xs: var(--step--2);
+  --text-sm: var(--step--1);
+  --text-base: var(--step-0);
+  --text-lg: var(--step-1);
+  --text-xl: var(--step-2);
+  --text-2xl: var(--step-3);
+
+  /* ---- Colors - Light Mode ---- */
+  --color-primary: #3b82f6;
+  --color-primary-hover: #2563eb;
+  --color-bg-primary: #f9fafb;
+  --color-bg-secondary: #ffffff;
+  --color-bg-tertiary: #f3f4f6;
+  --color-text-primary: #111827;
+  --color-text-secondary: #6b7280;
+  --color-text-tertiary: #9ca3af;
+  --color-border: #e5e7eb;
+  --color-border-hover: #d1d5db;
+  --color-success: #10b981;
+  --color-danger: #ef4444;
+  --color-warning: #f59e0b;
+  --color-info: #06b6d4;
+  --color-accent-default: var(--color-primary);
+  --color-accent-success: var(--color-success);
+  --color-accent-failed: var(--color-danger);
+  --color-accent-info: var(--color-info);
+
+  /* Additional semantic colors */
+  --color-bg: #ffffff;
+  --color-bg-subtle: #f9fafb;
+  --color-text: #111827;
+  --color-text-subtle: #6b7280;
+  --color-error: #dc2626;
+  --color-error-bg: #fee;
+  --color-error-border: #fcc;
+  --color-primary-alpha: rgba(59, 130, 246, 0.1);
+
+  /* ---- Border radius ---- */
+  --radius-sm: 0.25rem;
+  --radius-md: 0.5rem;
+  --radius-lg: 0.75rem;
+
+  /* ---- Shadows ---- */
+  --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+
+  /* ---- Transitions ---- */
+  --transition-fast: 150ms ease-in-out;
+  --transition-normal: 250ms ease-in-out;
+
+  /* ---- Composition defaults ---- */
+  --gap: var(--space-md);
+  --flow-space: var(--space-md);
+}
+
+/* ==================== Dark Mode ==================== */
+[data-theme="dark"] {
+  /* Colors - Dark Mode */
+  --color-primary: #60a5fa;
+  --color-primary-hover: #3b82f6;
+  --color-bg-primary: #0f172a;
+  --color-bg-secondary: #1e293b;
+  --color-bg-tertiary: #334155;
+  --color-text-primary: #f1f5f9;
+  --color-text-secondary: #cbd5e1;
+  --color-text-tertiary: #94a3b8;
+  --color-border: #334155;
+  --color-border-hover: #475569;
+  --color-success: #34d399;
+  --color-danger: #f87171;
+  --color-warning: #fbbf24;
+  --color-info: #22d3ee;
+  --color-accent-default: var(--color-primary);
+  --color-accent-success: var(--color-success);
+  --color-accent-failed: var(--color-danger);
+  --color-accent-info: var(--color-info);
+
+  /* Additional semantic colors - Dark mode */
+  --color-bg: #1e293b;
+  --color-bg-subtle: #0f172a;
+  --color-text: #f1f5f9;
+  --color-text-subtle: #cbd5e1;
+  --color-error: #f87171;
+  --color-error-bg: #4c1d1d;
+  --color-error-border: #7f1d1d;
+  --color-primary-alpha: rgba(96, 165, 250, 0.1);
+
+  /* Shadows - More subtle in dark mode */
+  --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.3);
+  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.4), 0 2px 4px -1px rgba(0, 0, 0, 0.3);
+  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.5), 0 4px 6px -2px rgba(0, 0, 0, 0.4);
+}
+
+/* ==================== Base Styles ==================== */
+html {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  font-size: var(--step-0);
+  background-color: var(--color-bg-primary);
+  color: var(--color-text-primary);
+  transition: background-color var(--transition-normal), color var(--transition-normal);
+}
+
+/* ==================== Typography ==================== */
+h1, h2, h3, h4, h5, h6 {
+  font-weight: 600;
+}
+
+h1 {
+  font-size: var(--step-4);
+}
+
+h2 {
+  font-size: var(--step-3);
+}
+
+h3 {
+  font-size: var(--step-2);
+}
+
+h4 {
+  font-size: var(--step-1);
+}
+
+/* ==================== Accessibility ==================== */
+
+/* Focus visible (keyboard navigation) */
+:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+/* Remove default focus for mouse users */
+:focus:not(:focus-visible) {
+  outline: none;
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Screen reader only */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}
+
+/* ==================== Scrollbar ==================== */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-bg-tertiary);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-border-hover);
+  border-radius: var(--radius-md);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-text-tertiary);
+}

@@ -1,0 +1,121 @@
+/**
+ * CUBE CSS — Board block
+ */
+
+.board {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--color-bg-primary);
+}
+
+.board__header {
+  background-color: var(--color-bg-secondary);
+  border-bottom: 1px solid var(--color-border);
+  padding: var(--space-lg) var(--space-xl);
+  flex-shrink: 0;
+}
+
+.board__header-content {
+  max-width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-lg);
+  flex-wrap: wrap;
+}
+
+.board__title {
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: var(--color-text-primary);
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+}
+
+.board__count {
+  font-size: 0.875rem;
+  color: var(--color-text-secondary);
+  font-weight: 400;
+}
+
+.board__search {
+  flex: 1;
+  max-width: 20rem;
+  padding: var(--space-sm) var(--space-md);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  font-size: 0.875rem;
+  transition: border-color var(--transition-fast), background-color var(--transition-fast);
+  background-color: var(--color-bg-secondary);
+  color: var(--color-text-primary);
+}
+
+.board__search:focus {
+  outline: none;
+  border-color: var(--color-primary);
+}
+
+.board__search::placeholder {
+  color: var(--color-text-tertiary);
+}
+
+.board__actions {
+  display: flex;
+  gap: var(--space-sm);
+  align-items: center;
+}
+
+.board__user {
+  font-size: 0.875rem;
+  color: var(--color-text-secondary);
+  padding: var(--space-sm);
+}
+
+.board__columns {
+  display: flex;
+  gap: var(--space-lg);
+  padding: var(--space-xl);
+  overflow-x: auto;
+  overflow-y: hidden;
+  flex: 1;
+  align-items: flex-start;
+}
+
+.board__columns[data-dragging="true"] {
+  cursor: grabbing;
+  user-select: none;
+}
+
+.board__empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  flex: 1;
+  color: var(--color-text-secondary);
+  gap: var(--space-md);
+}
+
+.board__empty-icon {
+  font-size: 3rem;
+  opacity: 0.5;
+}
+
+/* Mobile responsive */
+@media (max-width: 768px) {
+  .board__header-content {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .board__search {
+    max-width: 100%;
+  }
+
+  .board__columns {
+    padding: var(--space-md);
+    gap: var(--space-md);
+  }
+}

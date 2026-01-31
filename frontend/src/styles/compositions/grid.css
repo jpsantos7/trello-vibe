@@ -1,0 +1,16 @@
+/**
+ * CUBE CSS — Grid Composition
+ * Responsive auto-fit grid
+ *
+ * Usage: <div class="grid">
+ * Customize: style="--min-item-size: 20rem; --gap: var(--space-lg)"
+ */
+
+.grid {
+  display: grid;
+  gap: var(--gap, var(--space-md));
+  grid-template-columns: repeat(
+    auto-fit,
+    minmax(min(var(--min-item-size, 15rem), 100%), 1fr)
+  );
+}

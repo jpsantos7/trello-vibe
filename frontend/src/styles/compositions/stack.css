@@ -1,0 +1,21 @@
+/**
+ * CUBE CSS — Stack Composition
+ * Vertical spacing between child elements
+ *
+ * Usage: <div class="stack">
+ * Customize: style="--gap: var(--space-lg)"
+ */
+
+.stack {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+}
+
+.stack > * {
+  margin-block: 0;
+}
+
+.stack > * + * {
+  margin-block-start: var(--gap, var(--space-md));
+}

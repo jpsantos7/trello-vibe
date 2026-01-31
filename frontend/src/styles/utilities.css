@@ -1,0 +1,211 @@
+/**
+ * CUBE CSS — Utilities
+ * Single-purpose classes for common styling needs
+ */
+
+/* ==================== Flow Space Overrides ==================== */
+/* Use these on children within a .flow container to override spacing */
+.flow-space-xs { --flow-space: var(--space-xs); }
+.flow-space-sm { --flow-space: var(--space-sm); }
+.flow-space-md { --flow-space: var(--space-md); }
+.flow-space-lg { --flow-space: var(--space-lg); }
+.flow-space-xl { --flow-space: var(--space-xl); }
+.flow-space-2xl { --flow-space: var(--space-2xl); }
+
+/* ==================== Gap Overrides ==================== */
+/* Use these on composition containers to override gap */
+.gap-xs { --gap: var(--space-xs); }
+.gap-sm { --gap: var(--space-sm); }
+.gap-md { --gap: var(--space-md); }
+.gap-lg { --gap: var(--space-lg); }
+.gap-xl { --gap: var(--space-xl); }
+
+/* ==================== Text Sizes ==================== */
+.text-step--2 { font-size: var(--step--2); }
+.text-step--1 { font-size: var(--step--1); }
+.text-step-0 { font-size: var(--step-0); }
+.text-step-1 { font-size: var(--step-1); }
+.text-step-2 { font-size: var(--step-2); }
+.text-step-3 { font-size: var(--step-3); }
+.text-step-4 { font-size: var(--step-4); }
+
+/* ==================== Text Weight ==================== */
+.weight-normal { font-weight: 400; }
+.weight-medium { font-weight: 500; }
+.weight-semibold { font-weight: 600; }
+.weight-bold { font-weight: 700; }
+
+/* ==================== Text Alignment ==================== */
+.text-center { text-align: center; }
+.text-start { text-align: start; }
+.text-end { text-align: end; }
+
+/* ==================== Text Colors ==================== */
+.color-primary { color: var(--color-text-primary); }
+.color-secondary { color: var(--color-text-secondary); }
+.color-tertiary { color: var(--color-text-tertiary); }
+.color-accent { color: var(--color-primary); }
+.color-danger { color: var(--color-danger); }
+.color-success { color: var(--color-success); }
+
+/* ==================== Background Colors ==================== */
+.bg-primary { background-color: var(--color-bg-primary); }
+.bg-secondary { background-color: var(--color-bg-secondary); }
+.bg-tertiary { background-color: var(--color-bg-tertiary); }
+
+/* ==================== Borders ==================== */
+.border { border: 1px solid var(--color-border); }
+.border-none { border: none; }
+.radius-sm { border-radius: var(--radius-sm); }
+.radius-md { border-radius: var(--radius-md); }
+.radius-lg { border-radius: var(--radius-lg); }
+
+/* ==================== Shadows ==================== */
+.shadow-sm { box-shadow: var(--shadow-sm); }
+.shadow-md { box-shadow: var(--shadow-md); }
+.shadow-lg { box-shadow: var(--shadow-lg); }
+
+/* ==================== Display ==================== */
+.flex { display: flex; }
+.inline-flex { display: inline-flex; }
+.block { display: block; }
+.inline-block { display: inline-block; }
+.hidden { display: none; }
+
+/* ==================== Flexbox Alignment ==================== */
+.items-start { align-items: flex-start; }
+.items-center { align-items: center; }
+.items-end { align-items: flex-end; }
+.justify-start { justify-content: flex-start; }
+.justify-center { justify-content: center; }
+.justify-end { justify-content: flex-end; }
+.justify-between { justify-content: space-between; }
+
+/* ==================== Width / Height ==================== */
+.w-full { width: 100%; }
+.h-full { height: 100%; }
+.min-h-screen { min-height: 100vh; }
+
+/* ==================== Text Behavior ==================== */
+.truncate {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.line-clamp-2 {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.line-clamp-3 {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* ==================== Cursor ==================== */
+.cursor-pointer { cursor: pointer; }
+.cursor-grab { cursor: grab; }
+.cursor-grabbing { cursor: grabbing; }
+.cursor-not-allowed { cursor: not-allowed; }
+
+/* ==================== Transitions ==================== */
+.transition { transition: all var(--transition-normal); }
+.transition-fast { transition: all var(--transition-fast); }
+
+/* ==================== Animations ==================== */
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.animate-spin {
+  animation: spin 1s linear infinite;
+}
+
+/* Legacy spinner class */
+.spinner {
+  animation: spin 1s linear infinite;
+}
+
+/* ==================== Legacy Utilities (backwards compatibility) ==================== */
+/* Prefixed versions for existing code - can be removed once migrated */
+.u-mt-xs { margin-top: var(--space-xs); }
+.u-mt-sm { margin-top: var(--space-sm); }
+.u-mt-md { margin-top: var(--space-md); }
+.u-mt-lg { margin-top: var(--space-lg); }
+.u-mt-xl { margin-top: var(--space-xl); }
+
+.u-mb-xs { margin-bottom: var(--space-xs); }
+.u-mb-sm { margin-bottom: var(--space-sm); }
+.u-mb-md { margin-bottom: var(--space-md); }
+.u-mb-lg { margin-bottom: var(--space-lg); }
+.u-mb-xl { margin-bottom: var(--space-xl); }
+
+.u-p-xs { padding: var(--space-xs); }
+.u-p-sm { padding: var(--space-sm); }
+.u-p-md { padding: var(--space-md); }
+.u-p-lg { padding: var(--space-lg); }
+.u-p-xl { padding: var(--space-xl); }
+
+.u-text-sm { font-size: var(--step--1); }
+.u-text-base { font-size: var(--step-0); }
+.u-text-lg { font-size: var(--step-1); }
+.u-text-xl { font-size: var(--step-2); }
+.u-text-bold { font-weight: 600; }
+.u-text-semibold { font-weight: 500; }
+.u-text-normal { font-weight: 400; }
+
+.u-text-primary { color: var(--color-text-primary); }
+.u-text-secondary { color: var(--color-text-secondary); }
+.u-text-tertiary { color: var(--color-text-tertiary); }
+.u-text-center { text-align: center; }
+.u-text-truncate {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.u-bg-white { background-color: var(--color-bg-secondary); }
+.u-bg-gray { background-color: var(--color-bg-tertiary); }
+.u-color-primary { color: var(--color-primary); }
+.u-color-danger { color: var(--color-danger); }
+.u-color-success { color: var(--color-success); }
+
+.u-border { border: 1px solid var(--color-border); }
+.u-border-none { border: none; }
+.u-radius-sm { border-radius: var(--radius-sm); }
+.u-radius-md { border-radius: var(--radius-md); }
+.u-radius-lg { border-radius: var(--radius-lg); }
+
+.u-shadow-sm { box-shadow: var(--shadow-sm); }
+.u-shadow-md { box-shadow: var(--shadow-md); }
+.u-shadow-lg { box-shadow: var(--shadow-lg); }
+
+.u-flex { display: flex; }
+.u-flex-col { display: flex; flex-direction: column; }
+.u-inline-flex { display: inline-flex; }
+.u-hidden { display: none; }
+.u-items-center { align-items: center; }
+.u-justify-center { justify-content: center; }
+.u-justify-between { justify-content: space-between; }
+
+.u-gap-xs { gap: var(--space-xs); }
+.u-gap-sm { gap: var(--space-sm); }
+.u-gap-md { gap: var(--space-md); }
+.u-gap-lg { gap: var(--space-lg); }
+
+.u-w-full { width: 100%; }
+.u-h-full { height: 100%; }
+
+.u-cursor-pointer { cursor: pointer; }
+.u-cursor-grab { cursor: grab; }
+.u-cursor-grabbing { cursor: grabbing; }
+.u-cursor-not-allowed { cursor: not-allowed; }
+
+.u-transition { transition: all var(--transition-normal); }
+.u-transition-fast { transition: all var(--transition-fast); }

@@ -1,0 +1,15 @@
+/**
+ * CUBE CSS — Flow Composition
+ * Vertical rhythm using lobotomized owl selector
+ *
+ * Usage: <article class="flow">
+ * Customize: style="--flow-space: var(--space-lg)"
+ *
+ * Unlike Stack, Flow uses margin instead of gap,
+ * allowing individual children to override spacing
+ * with their own --flow-space value.
+ */
+
+.flow > * + * {
+  margin-block-start: var(--flow-space, 1em);
+}

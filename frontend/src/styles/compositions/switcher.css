@@ -1,0 +1,19 @@
+/**
+ * CUBE CSS — Switcher Composition
+ * Switches between horizontal and vertical layout
+ * based on container width
+ *
+ * Usage: <div class="switcher">
+ * Customize: style="--threshold: 30rem; --gap: var(--space-lg)"
+ */
+
+.switcher {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--gap, var(--space-md));
+}
+
+.switcher > * {
+  flex-grow: 1;
+  flex-basis: calc((var(--threshold, 30rem) - 100%) * 999);
+}

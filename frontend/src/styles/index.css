@@ -1,0 +1,37 @@
+/**
+ * CUBE CSS — Main Entry Point
+ *
+ * Import order follows CUBE methodology cascade:
+ * 1. Global (reset, variables, base styles)
+ * 2. Compositions (layout primitives)
+ * 3. Blocks (component-specific styles)
+ * 4. Utilities (single-purpose overrides)
+ * 5. Exceptions (state-based overrides - highest specificity)
+ */
+
+/* ==================== 1. Global ==================== */
+@import './global.css';
+
+/* ==================== 2. Compositions ==================== */
+@import './compositions/stack.css';
+@import './compositions/cluster.css';
+@import './compositions/sidebar.css';
+@import './compositions/center.css';
+@import './compositions/grid.css';
+@import './compositions/flow.css';
+@import './compositions/repel.css';
+@import './compositions/switcher.css';
+
+/* ==================== 3. Blocks ==================== */
+@import './blocks/board.css';
+@import './blocks/column.css';
+@import './blocks/card.css';
+@import './blocks/modal.css';
+@import './blocks/theme-toggle.css';
+@import './blocks/auth.css';
+
+/* ==================== 4. Utilities ==================== */
+@import './utilities.css';
+
+/* ==================== 5. Exceptions ==================== */
+@import './exceptions.css';

@@ -1,0 +1,47 @@
+/**
+ * CUBE CSS — Exceptions
+ * Context-specific overrides using data attributes
+ */
+
+/* Loading state */
+[data-loading="true"] {
+  opacity: 0.6;
+  pointer-events: none;
+}
+
+/* Disabled state */
+[data-disabled="true"] {
+  opacity: 0.5;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+/* Active/selected state */
+[data-active="true"] {
+  background-color: var(--color-bg-tertiary);
+  border-color: var(--color-primary);
+}
+
+/* Error state */
+[data-error="true"] {
+  border-color: var(--color-danger);
+}
+
+/* Empty state */
+[data-empty="true"] {
+  opacity: 0.5;
+}
+
+/* Hidden for mobile */
+@media (max-width: 768px) {
+  [data-hide-mobile="true"] {
+    display: none;
+  }
+}
+
+/* Hidden for desktop */
+@media (min-width: 769px) {
+  [data-hide-desktop="true"] {
+    display: none;
+  }
+}

@@ -1,0 +1,14 @@
+/**
+ * CUBE CSS — Center Composition
+ * Horizontal centering with max-width
+ *
+ * Usage: <div class="center">
+ * Customize: style="--max-width: 80rem"
+ */
+
+.center {
+  box-sizing: content-box;
+  max-inline-size: var(--max-width, 70rem);
+  margin-inline: auto;
+  padding-inline: var(--gap, var(--space-md));
+}

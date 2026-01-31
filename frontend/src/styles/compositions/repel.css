@@ -1,0 +1,19 @@
+/**
+ * CUBE CSS — Repel Composition
+ * Push items to opposite ends (space-between)
+ *
+ * Usage: <header class="repel">
+ * Customize: style="--gap: var(--space-lg)"
+ */
+
+.repel {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--gap, var(--space-md));
+}
+
+.repel[data-nowrap] {
+  flex-wrap: nowrap;
+}
